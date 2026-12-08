@@ -1,69 +1,55 @@
-# 📊 E-Commerce & Retail Sales Analysis
+# Sales and Customer Analysis Projects
 
-An end-to-end data analytics project combining **Python (Pandas)**, **SQL**, **Power BI**, and **Excel** to analyze transactional sales data, customer behavior, and pricing strategies.
+Hi, I'm Harsh Yadav. I come from a B.Com background and am moving into data analytics. This repository has two practice projects using SQL, Excel, Power BI and Python.
 
----
+## Project 1: E-Commerce Sales Analysis
 
-## 📌 Project Overview
-This project processes raw e-commerce sales datasets across product hierarchies and customer transactions to identify key revenue drivers, assess discount impact, and evaluate customer loyalty performance.
+**Tools:** SQL Server, Excel, Power BI
 
-### Key Objectives:
-* Analyze net revenue, order volumes, and average transaction values.
-* Segment performance across product categories and sub-categories.
-* Evaluate customer contribution based on **Loyalty Member Status**.
-* Measure the business impact of pricing and discount strategies.
+**Data:** 15,095 sales lines from 2,503 orders, covering 12 clothing products (Mens and Womens).
 
----
+### Questions
+- Which category and products sell the most?
+- Do members place bigger orders than non-members?
+- Do higher discounts lead to people buying more?
 
-## 🛠️ Tools & Technologies
-| Tool / Language | Purpose & Application |
-| :--- | :--- |
-| **Python (Jupyter)** | Exploratory Data Analysis (EDA), data cleaning, data type conversion, and distribution analysis (`Pandas`, `Matplotlib`). |
-| **SQL Server** | Complex data querying, multi-table joins (`INNER JOIN`), aggregation, CTEs, and ranking using window functions (`RANK()`). |
-| **Power BI** | Interactive dashboard development, data modeling, DAX measures, KPI cards, and dynamic slicers. |
-| **Microsoft Excel** | Initial data inspection, formula validation (`VLOOKUP`, `SUMIF`), and quick summaries using Pivot Tables. |
+### Findings
+| Topic | Result |
+|---|---|
+| Revenue | 1,289,453 before discounts and 1,133,224 after |
+| Category | Mens earns more (627,512 net) than Womens (505,712 net), while units sold are almost equal (22,482 and 22,734) |
+| Members | 60% of net revenue and 60% of orders |
+| Average order value | 454 for members and 452 for non-members |
+| Discounts | Average quantity per sales line stays close to 3 at every discount level from 0% to 24% |
 
----
+### What this suggests
+- Members matter because they account for more orders, not bigger ones.
+- The discounts are worth testing and reviewing, since higher ones do not show larger quantities per line.
 
-## 📂 Project Structure
-```text
-├── retail_analysis_project.ipynb         # Python notebook for EDA & Data Preprocessing
-├── sql analysis.sql                       # Queries for data aggregation & ranking
-├── power bi dashboard.pbix                # Dynamic Power BI dashboard file
-├── excel_analysis.xlsx                    # Data validation & Pivot Table summaries
-├── E_Commerce_Data_Analysis_Presentation  # Project summary slides (PPTX)
-└── README.md                              # Documentation
+### Limitations
+The data has no dates, customer IDs or product costs. So I cannot measure trends, repeat purchases or profit. The discount result is an observation, not a controlled test.
 
-Analytical Workflow & Insights
-1. Data Cleaning & Python EDA
-Handled missing values and verified data types across transaction timestamps and numeric columns.
+### Files
+- [`sql analysis.sql`](sql%20analysis.sql): category and product sales queries
+- [`member_discount_analysis.sql`](member_discount_analysis.sql): member and discount queries
+- [`excel_analysis.xlsx`](excel_analysis.xlsx): lookups, formulas and pivot tables
+- [`power bi dashboard.pbix`](power%20bi%20dashboard.pbix): revenue, price and discount dashboard
+- [`data set.zip`](data%20set.zip): source CSV files
 
-Examined customer segmentation to analyze spending habits between member and non-member accounts.
+## Project 2: Retail Customer Analysis
 
-2. SQL Querying & Business Logic
-Joined relational tables (Product_Details, Product_Sales, Product_Hierarchy) to build an analysis-ready structure.
+**Tools:** Python (Pandas, Matplotlib), Jupyter
 
-Utilized CTEs and Window Functions (RANK() OVER) to identify top-performing SKUs by net revenue within each product category.
+An AnalytixLabs training case study that combines customer, transaction and product data (23,053 records, January 2011 to February 2014).
 
-3. Power BI Dashboard Development
-Designed interactive KPI cards tracking Net Revenue, Average Order Value (AOV), and Average Price.
+### Findings
+- e-Shop is the largest store type, with about 41% of net sales value.
+- Books is the largest category by sales value, followed by Electronics.
+- 2,177 records have negative amounts, consistent with returns.
 
-Implemented DAX measures to calculate discount impact percentages across different customer tiers.
+**Notebook:** [`retail_analysis_project (1).ipynb`](retail_analysis_project%20%281%29.ipynb)
 
-💡 Key Findings
-Loyalty Members Contribution: Loyalty members generate over 60% of total revenue, making member conversion a primary revenue driver.
+The source files for this case study are not included here, so the notebook can be read but not re-run from this repository.
 
-Discount Sensitivity: High discount rates on lower-margin Skews reduced overall profitability without significantly driving unit volume.
-
-Category Balance: Revenue distribution across Men's and Women's product lines remains balanced, though Men's products carry a higher average unit price.
-
-🚀 Recommendations
-Targeted Loyalty Conversion: Implement a post-checkout incentive to convert non-member buyers into loyalty members.
-
-Discount Optimisation: Restructure promotional discounts to protect margins on low-priced items while offering tiered rewards on high-value orders.
-
-Cross-Selling Opportunities: Bundle complementary items from different product hierarchies based on member purchase frequency.
-
-👨‍💻 Author
-Harsh Yadav
-Give this repository a ⭐ on GitHub.
+## Contact
+Harsh Yadav | harshyadav98715@gmail.com
